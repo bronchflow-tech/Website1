@@ -345,16 +345,41 @@
   const form = document.getElementById('contactForm');
   const status = document.getElementById('formStatus');
   if (form && status) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!form.checkValidity()) {
         status.style.color = '#dc2626';
         status.textContent = 'Please complete the required fields.';
         return;
       }
-      status.style.color = '#0e8c75';
-      status.textContent = 'Thanks! Your message has been sent. We\'ll be in touch shortly.';
-      form.reset();
+      
+      status.style.color = 'var(--c-text)';
+      status.textContent = 'Sending message...';
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          status.style.color = '#0e8c75';
+          status.textContent = 'Thanks! Your message has been sent securely.';
+          form.reset();
+        } else {
+          status.style.color = '#dc2626';
+          status.textContent = 'Something went wrong. Please try again.';
+        }
+      } catch (error) {
+        status.style.color = '#dc2626';
+        status.textContent = 'Network error. Please check your connection.';
+      }
     });
   }
 
