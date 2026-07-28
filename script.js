@@ -358,10 +358,14 @@
 
       try {
         const formData = new FormData(form);
+        const object = Object.fromEntries(formData);
+        const json = JSON.stringify(object);
+
         const response = await fetch(form.action, {
           method: 'POST',
-          body: formData,
+          body: json,
           headers: {
+            'Content-Type': 'application/json',
             'Accept': 'application/json'
           }
         });
