@@ -687,7 +687,7 @@
 
       <div class="timeline-future">
         <h3>Our Future</h3>
-        
+
         <svg class="future-s-curve-svg" viewBox="0 0 100 800" preserveAspectRatio="none">
           <path class="future-s-curve-path" d="M 50 0 C 90 150, 10 250, 50 400 C 90 550, 10 650, 50 800" fill="none" />
         </svg>
@@ -793,8 +793,9 @@
           </div>-->
         </div>
 
-        <form class="contact-form" id="contactForm" novalidate>
+        <form action="https://api.web3forms.com/submit" method="POST" class="contact-form" id="contactForm" novalidate>
           <h3>Send Us a Message</h3>
+          <input type="hidden" name="access_key" value="1f8bdcf7-e0fa-4a8a-834c-3b7f893ea438">
           <div class="form-row">
             <label>
               <span>Full Name</span>
